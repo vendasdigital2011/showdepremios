@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ff6600" />
+  <title>Navetech Premia</title>
+  <style>
+    :root { --orange:#ff6600; --orange-deep:#e95600; --ink:#0a0a0a; --muted:#6b6b6b; --cream:#fff8f3; --line:#ebe4df; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--cream); color:var(--ink); font:16px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .top { background:var(--ink); color:#fff; padding:14px max(24px, calc((100vw - 1180px)/2)); display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .top img { width:180px; height:auto; background:#fff; border-radius:5px; padding:3px 7px; }
+    .top button { background:transparent; border:1px solid #4a4a4a; color:#fff; padding:9px 14px; border-radius:999px; cursor:pointer; }
+    .wrap { width:min(1180px, calc(100% - 40px)); margin:0 auto; }
+    .hero { min-height:240px; display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center; padding:40px 0 28px; }
+    .eyebrow { color:var(--orange-deep); text-transform:uppercase; font-size:.75rem; font-weight:800; letter-spacing:.12em; }
+    h1 { font-size:clamp(2rem, 5vw, 4.2rem); line-height:1; margin:10px 0 14px; letter-spacing:-.055em; max-width:750px; }
+    .lead { color:#454545; font-size:1.08rem; max-width:620px; margin:0; }
+    .prize { background:var(--orange); color:#fff; min-height:175px; border-radius:22px; padding:24px; transform:rotate(2deg); box-shadow:8px 10px 0 var(--ink); display:flex; flex-direction:column; justify-content:space-between; }
+    .prize small { text-transform:uppercase; letter-spacing:.12em; font-weight:800; }.prize strong { font-size:2.1rem; line-height:1.05; }
+    .content { display:grid; grid-template-columns:minmax(0, 1fr) 330px; gap:30px; align-items:start; padding-bottom:50px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:28px; box-shadow:0 9px 24px rgba(32,17,5,.05); }
+    h2 { font-size:1.55rem; letter-spacing:-.03em; margin:0 0 5px; } .sub { margin:0 0 24px; color:var(--muted); }
+    .field { margin:0 0 18px; }.field label { display:block; font-size:.9rem; font-weight:750; margin-bottom:7px; }
+    input, select { width:100%; border:1px solid #d9d3cf; background:#fff; border-radius:9px; padding:13px 14px; font:inherit; outline:none; }
+    input:focus,select:focus { border-color:var(--orange); box-shadow:0 0 0 3px #ff66002b; }
+    .choices { display:grid; grid-template-columns:1fr 1fr; gap:10px; }.choice { border:1px solid #d9d3cf; border-radius:10px; padding:13px; cursor:pointer; display:flex; gap:10px; align-items:center; }.choice input { width:auto; accent-color:var(--orange); }.choice:has(input:checked) { border-color:var(--orange); background:#fff7f2; }
+    .consent { display:flex; gap:10px; color:#585858; font-size:.84rem; margin:21px 0; }.consent input { width:auto; height:18px; accent-color:var(--orange); }
+    .primary { appearance:none; border:0; border-radius:10px; background:var(--orange); color:white; font:inherit; font-weight:800; padding:14px 19px; cursor:pointer; transition:.15s; }.primary:hover { background:var(--orange-deep); transform:translateY(-1px); }.primary:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+    .side { display:grid; gap:16px; }.side h3 { margin:0 0 6px; font-size:1rem; }.side p { margin:0; color:#555; font-size:.92rem; }.number { color:var(--orange-deep); font-weight:850; font-size:2rem; letter-spacing:-.06em; }
+    .notice { background:#171717; color:#fff; border-radius:18px; padding:22px; }.notice p { color:#ddd; }.notice b { color:#ff8e43; }
+    .success { display:none; text-align:center; padding:25px 0 5px; }.success .check { display:grid; place-items:center; margin:0 auto 15px; width:58px; height:58px; border-radius:50%; background:#fff0e6; color:var(--orange-deep); font-size:2rem; font-weight:900; }
+    .admin { display:none; padding:36px 0 55px; }.admin-head { display:flex; align-items:end; justify-content:space-between; margin-bottom:18px; }.admin-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }.stat { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; }.stat strong { font-size:2rem; display:block; }.stat span { color:var(--muted); font-size:.87rem; }.draw { margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }.winner { background:var(--ink); color:#fff; border-radius:16px; padding:25px; min-height:180px; }.winner p { color:#bdbdbd; }.winner-name { font-size:1.5rem; font-weight:800; color:#ff8e43; }.tiny { color:var(--muted); font-size:.78rem; margin-top:12px; }
+    @media(max-width:760px){
+      .top { padding:12px 16px; }.top img{width:132px}.top button{padding:8px 10px;font-size:.76rem}.wrap{width:min(100% - 28px,1180px)}
+      .hero,.content,.draw { grid-template-columns:1fr; }.hero{padding:28px 0 20px;gap:20px}.prize{transform:none;min-height:148px;padding:20px}.prize strong{font-size:1.75rem}
+      h1{font-size:2.6rem}.lead{font-size:1rem}.card{padding:21px}.choices{grid-template-columns:1fr}.choice{min-height:54px}.primary{width:100%;min-height:50px}
+      .admin-grid{grid-template-columns:1fr 1fr}.admin-head{align-items:start;gap:16px}.admin-head h1{font-size:2.2rem!important}.admin-head .primary{width:auto;white-space:nowrap}
+    }
+  </style>
+</head>
+<body>
+  <header class="top"><img src="logo.png" alt="Navetech Telecom"><button id="adminToggle">Área do administrador</button></header>
+  <main id="publicView">
+    <section class="wrap hero">
+      <div><div class="eyebrow">Campanha mensal para condomínios</div><h1>Conecte-se. Participe. Ganhe.</h1><p class="lead">Deixe seu contato, participe do prêmio do mês e conheça uma internet feita para o seu condomínio.</p></div>
+      <aside class="prize"><small>Prêmio deste mês</small><strong id="publicPrize">Smartphone A7</strong><span>Cadastre-se até o último dia do mês.</span></aside>
+    </section>
+    <section class="wrap content">
+      <form class="card" id="leadForm">
+        <div id="formFields"><h2>Quero participar</h2><p class="sub">Leva menos de um minuto.</p>
+          <div class="field"><label for="name">Seu nome</label><input id="name" required placeholder="Como podemos te chamar?"></div>
+          <div class="field"><label for="condo">Seu condomínio</label><select id="condo" required><option value="">Selecione seu condomínio</option></select></div>
+          <div class="field"><label>Você já é cliente Navetech?</label><div class="choices"><label class="choice"><input type="radio" name="client" value="yes" required> Sim, já sou cliente</label><label class="choice"><input type="radio" name="client" value="no"> Ainda não sou cliente</label></div></div>
+          <div class="field"><label for="phone">Seu WhatsApp</label><input id="phone" inputmode="numeric" required placeholder="(00) 00000-0000"></div>
+          <label class="consent"><input id="consent" type="checkbox" required><span>Autorizo a Navetech a usar meus dados para este sorteio e para entrar em contato sobre seus serviços, conforme a LGPD.</span></label>
+          <button class="primary" type="submit">Participar do sorteio →</button><p class="tiny">Um cadastro por telefone a cada campanha.</p>
+        </div>
+        <div class="success" id="success"><div class="check">✓</div><h2>Participação confirmada!</h2><p class="sub">Boa sorte! Se você for sorteado, entraremos em contato pelo WhatsApp informado.</p><button class="primary" type="button" onclick="location.reload()">Novo cadastro</button></div>
+      </form>
+      <aside class="side"><div class="card"><div class="number" id="entryCount">0</div><h3>participações nesta campanha</h3><p>Cadastre-se e acompanhe as novidades da Navetech para o seu condomínio.</p></div></aside>
+    </section>
+  </main>
+  <main class="admin wrap" id="adminView">
+    <div class="admin-head"><div><div class="eyebrow">Visão administrativa</div><h1 style="font-size:2.7rem">Painel da campanha</h1></div><button class="primary" id="back">Voltar ao cadastro</button></div>
+    <div class="admin-grid"><div class="stat"><strong id="total">0</strong><span>cadastros válidos</span></div><div class="stat"><strong id="nonClients">0</strong><span>ainda não clientes</span></div><div class="stat"><strong id="tickets">0</strong><span>chances no sorteio</span></div></div>
+    <section class="card" style="margin-top:20px"><h2>Prêmio da campanha</h2><p class="sub">Este texto aparece no destaque da página de cadastro.</p><div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap"><div class="field" style="margin:0;flex:1;min-width:220px"><label for="prizeInput">Prêmio do mês</label><input id="prizeInput" value="Smartphone A7" maxlength="60" placeholder="Ex.: Smartphone A7"></div><button class="primary" type="button" id="savePrize">Salvar prêmio</button></div></section>
+    <div class="draw"><section class="card"><h2>Sorteio do mês</h2><p class="sub">Selecione o momento do sorteio e registre o resultado da campanha.</p><button class="primary" id="drawButton">Sortear agora</button><p class="tiny">Protótipo: dados armazenados apenas neste navegador. Na versão real, o sorteio precisa ficar bloqueado por período, ter regulamento e registrar uma trilha de auditoria.</p></section><section class="winner"><div class="eyebrow" style="color:#ff8e43">Resultado</div><p id="winnerEmpty">O resultado aparecerá aqui.</p><div id="winner" class="winner-name"></div></section></div>
+  </main>
+  <script>
+    const condominios = ["ALPHAVILLE II","ALPHAVILLE I","ALTO DA BOA VISTA","ALPHA PARQUE","BOA VISTA RESIDENCE","CANDEIAS PREMIUM","CIDADE JARDIM","CONDE 3","COSTA AZUL","DON BOA VISTA","DON RESIDENCIAL","DU BEM RESIDENCIAL","BOA VISTA PRIVILEGE","EDIFÍCIO MARINHO","EDIFÍCIO PRINCESA LEONOR","SANTIAGO DE COMPOSTELA","EUGENIO FERRAZ","FABIO FERREIRA","GREEN VILLE","HORTO PREMIER","VILLA ESPANHA","JARDIM PAMPLONA","JOANA SOUZA","LAGO PREMIER","MAISON BORDEAUX","MIRANTE CIDADE","OURO BRANCO","OURO VERDE","PARQUE DOS IPES 1","PARQUE DOS IPÊS 2","PARQUE VITORIA","PIATÃ","PLAZA","POR DO SOL","VIVENDAS MARIANA","PROVENCE","RIVERSIDE","RIVIERA","SAN DIEGO","SANTORINI","SOL NASCENTE","SOLAR BOA VISTA","SUL RESIDENCE","VALENCIA","VERSO","VELLI RESIDENCE","VILA DOS PINHEIROS","VILA GRÉCIA","VILA ROMA","VILLA SÃO JOSÉ","VITÓRIA IMPERIAL","VITORIA SUL","VOG ALLEGRO","VOG FIORI","VOG ITAMARATY","VOG JARDINS","VOG PRIMAVERA","VOG PRIVILLEGE","WINBLEDON PARK"];
+    const $ = s => document.querySelector(s); const key = 'navetech-premia-leads'; const prizeKey = 'navetech-premia-prize';
+    const phone = $('#phone'); phone.addEventListener('input', e => { let v=e.target.value.replace(/\D/g,'').slice(0,11); e.target.value=v.length>10?`(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`:v.length>6?`(${v.slice(0,2)}) ${v.slice(2,6)}-${v.slice(6)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v; });
+    condominios.forEach(c => $('#condo').insertAdjacentHTML('beforeend', `<option>${c}</option>`));
+    const leads = () => JSON.parse(localStorage.getItem(key)||'[]'); const save = v => localStorage.setItem(key,JSON.stringify(v));
+    function renderPrize(){ const prize=localStorage.getItem(prizeKey)||'Smartphone A7'; $('#publicPrize').textContent=prize; $('#prizeInput').value=prize; }
+    function stats(){ const data=leads(), non=data.filter(x=>x.client==='no').length, chances=data.reduce((n,x)=>n+(x.client==='no'?3:1),0); $('#entryCount').textContent=data.length; $('#total').textContent=data.length; $('#nonClients').textContent=non; $('#tickets').textContent=chances; }
+    $('#leadForm').addEventListener('submit', e => { e.preventDefault(); const data=leads(), value=phone.value.replace(/\D/g,''); if(data.some(x=>x.phone===value)){ alert('Este telefone já está cadastrado nesta campanha.'); return; } data.push({name:$('#name').value.trim(), condo:$('#condo').value, client:document.querySelector('[name=client]:checked').value, phone:value, createdAt:new Date().toISOString()}); save(data); $('#formFields').style.display='none'; $('#success').style.display='block'; stats(); });
+    $('#adminToggle').onclick=()=>{ $('#publicView').style.display='none'; $('#adminView').style.display='block'; stats(); }; $('#back').onclick=()=>{ $('#adminView').style.display='none'; $('#publicView').style.display='block'; };
+    $('#savePrize').onclick=()=>{ const prize=$('#prizeInput').value.trim(); if(!prize){ alert('Informe o prêmio do mês.'); return; } localStorage.setItem(prizeKey,prize); renderPrize(); alert('Prêmio atualizado.'); };
+    $('#drawButton').onclick=()=>{ const urn=[]; leads().forEach(x=>{ for(let i=0;i<(x.client==='no'?3:1);i++)urn.push(x); }); if(!urn.length){alert('Ainda não há cadastros para sortear.'); return;} const w=urn[Math.floor(Math.random()*urn.length)]; $('#winnerEmpty').textContent=''; $('#winner').innerHTML=`${w.name}<br><small style="color:#fff;font-weight:400">${w.condo} · ${w.phone.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3')}</small>`; };
+    renderPrize(); stats();
+  </script>
+</body>
+</html>
