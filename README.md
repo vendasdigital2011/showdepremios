@@ -2,6 +2,10 @@
 
 Landing page para cadastro de participantes de sorteio em condomínios parceiros da Navetech Telecom.
 
+## 🚀 Demo ao vivo (Site funcionando)
+Acesse a demonstração online pelo link público:  
+👉 **[https://vendasdigital2011.github.io/showdepremios/](https://vendasdigital2011.github.io/showdepremios/)**
+
 ## Recursos
 - Cadastro rápido com validação de telefone (WhatsApp)
 - Seleção de condomínio
